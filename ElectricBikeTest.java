@@ -85,14 +85,18 @@ public class ElectricBikeTest
     {
         setUp();
         ElectricBike electric1 = new ElectricBike(eBCompan1, Inicio, locAccesible, "010", 15);
-        electric1.calculateRoute(locAccesible);
+        electric1.calculateRoute();
         assertEquals(true, electric1.getCanMove());
         assertEquals(null, electric1.getRechargingLocation());
-        electric1.calculateRoute(inaccesible);
+        
+        electric1.setTargetLocation(inaccesible);
+        electric1.calculateRoute();
         assertEquals(estacion, electric1.getRechargingLocation());
         assertEquals(true, electric1.getCanMove());
+        
         Location location1 = new Location(4545, 454554);
-        electric1.calculateRoute(location1);
+        electric1.setTargetLocation(location1);
+        electric1.calculateRoute();
         assertEquals(false, electric1.getCanMove());
     }
 

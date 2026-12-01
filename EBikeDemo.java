@@ -159,30 +159,49 @@ public class EBikeDemo
       */
      private void configureRoutes() {
         for (ElectricBike bike : bikes){
-            bike.calculateRoute(bike.getTargetLocation());
+            bike.calculateRoute();
         }
 
      }
      
-    /**
-     * Displays the initial information for the simulation, including 
+     
+     /**
+     * Displays the initial information for the simulation, including
      * the details of all {@link ElectricBike}s and {@link BikeStation}s.
      */
     private void showInitialInfo() {
         System.out.println("( " + company.getName() + " )");
-        System.out.println("(-------------------)");
+        System.out.println("(-----------------)");
         System.out.println("( Electric Bikes )");
-        System.out.println("(-------------------)");
+        System.out.println("(-----------------)");
         
+        printBikes();
+    
+        System.out.println("(-----------------)");
+        System.out.println("( Bike Stations )");
+        System.out.println("(-----------------)");
+        
+        printStations();
+    
+        System.out.println("(-----------------)");
+        System.out.println("( Simulation start )");
+        System.out.println("(-----------------)");
+    }
+    
+    /**
+     * Sorts and prints all ElectricBikes.
+     */
+    private void printBikes() {
         Collections.sort(bikes, new ComparatorEBIdBike());
         for(ElectricBike eb : bikes){
             System.out.println("(" + eb + ")");
         }
-
-        System.out.println("(-------------------)");
-        System.out.println("( Bike Stations )");
-        System.out.println("(-------------------)");
-       
+    }
+    
+    /**
+     * Sorts and prints all BikeStations along with their docks.
+     */
+    private void printStations() {
         Collections.sort(stations, new ComparatorBikeStationId());
         for (BikeStation station : stations){
             System.out.println(station);
@@ -191,11 +210,8 @@ public class EBikeDemo
                 System.out.println(dock);
             }
         }
-
-        System.out.println("(------------------)");
-        System.out.println("( Simulation start )");
-        System.out.println("(------------------)");
     }
+     
 
     /**
      * Displays the final information after the simulation has run.

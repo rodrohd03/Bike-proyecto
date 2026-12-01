@@ -73,7 +73,7 @@ public class Dock
      */
     public void setIdDock(String idDock) 
     {
-        if (idDock != null && !idDock.isEmpty()){
+        if (idDock != null){
             this.idDock = idDock;
         }
     }
@@ -164,6 +164,7 @@ public class Dock
     
      /**
      * Adds a {@link ElectricBike} to bikesRecharged.
+     * @param bike The new bike that is recharged
      */
     public void addBike (ElectricBike bike){
         bikesRecharged.add(bike);
@@ -172,6 +173,7 @@ public class Dock
     
     /**
      * Increases the amount collected and registers the bike as recharged.
+     * @param bike The bike which we collect the chargingFee
      */
     public void collectPayment(ElectricBike bike){
         int kwh= 0;

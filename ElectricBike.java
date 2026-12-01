@@ -215,7 +215,7 @@ public class ElectricBike
      * if the bike cannot reach the final target directly.
      * Sets {@code rechargingLocation} to the chosen station's location.
      */
-    public void calculateRechargingPosition(Location location2)
+    public void calculateRechargingPosition()
     {
         List<BikeStation> stations = company.getStations();
         int minD = 999;//tamaño que nunca se accederá
@@ -224,9 +224,9 @@ public class ElectricBike
         for(int i = 0; i<stations.size();i++){ 
           if(enoughBattery(stations.get(i).getLocation())){
             if(!location.equals(stations.get(i).getLocation())){  
-                if(minD > location.distance(stations.get(i).getLocation()) + location2.distance(stations.get(i).getLocation())){
+                if(minD > location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation())){
                     if (stations.get(i).getFreeDock() != null){//esta funcion checkea que tenga docks libres
-                     minD = location.distance(stations.get(i).getLocation()) + location2.distance(stations.get(i).getLocation());
+                     minD = location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation());
                      rechargingLocation = stations.get(i).getLocation();
                     }
                 }
@@ -246,15 +246,14 @@ public class ElectricBike
      * {@link BikeStation} and sets it as the {@code rechargingLocation}.
      * No permite ir a una station que no tenga docks libres, la complejidad sigue siendo de O(n) porque no recorre la lista 2 veces 
      */
-    public void calculateRoute(Location location1)
+    public void calculateRoute()
     {
-        if(enoughBattery(location1)){
+        if(enoughBattery(targetLocation)){
             canMove = true;
-            setTargetLocation(location1);
             rechargingLocation = null;
         }
         else{
-            calculateRechargingPosition(location1);
+            calculateRechargingPosition();
         }
     }
     
@@ -327,7 +326,7 @@ public class ElectricBike
         " recharges: " + charged + "wh at dock: " + 
         dockR.getIdDock() + " with cost: " + cost + "€ ********)");
         
-        calculateRoute(targetLocation);
+        calculateRoute();
         dockR.setFree();
     }   
 
