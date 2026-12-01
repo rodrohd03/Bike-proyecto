@@ -177,7 +177,11 @@ public class BikeStation
     @Override
     public String toString()
     {
-
-        return "(BikeStation: " + idStation + ", " + getTotalRecharges() + ", " + location + ")";
+       String cad ="(BikeStation: " + idStation + ", " + getTotalRecharges() + ", " + location + ")";
+        for (Dock dock : getDocksList()) {
+                cad = cad+ "\n" + dock;
+        }
+        return cad;
     }
+    
 }

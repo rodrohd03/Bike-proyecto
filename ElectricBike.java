@@ -392,5 +392,22 @@ public class ElectricBike
         idleCount + ", " + location + ", " +rechargingLocation + ", " + targetLocation;
         }
     }
+    
+    public String toStringFinal(){
+        String cad;
+        if(rechargingLocation == null){
+        cad = "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
+        idleCount + ", " + location + ", " + targetLocation;    
+        }
+        else{
+        cad = "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
+        idleCount + ", " + location + ", " +rechargingLocation + ", " + targetLocation;
+        }
+        
+        for(Dock dock : docks){
+                cad = cad + "\n" + "(Dock: " + dock.getIdDock() + ")";
+        }
+        return cad;
+    }
 
 }

@@ -171,27 +171,27 @@ public class EBikeDemo
      */
     private void showInitialInfo() {
         System.out.println("( " + company.getName() + " )");
-        System.out.println("(-----------------)");
+        System.out.println("(-------------------)");
         System.out.println("( Electric Bikes )");
-        System.out.println("(-----------------)");
+        System.out.println("(-------------------)");
         
-        printBikes();
+        printBikesInitial();
     
-        System.out.println("(-----------------)");
+        System.out.println("(-------------------)");
         System.out.println("( Bike Stations )");
-        System.out.println("(-----------------)");
+        System.out.println("(-------------------)");
         
-        printStations();
+        printStationsInitial();
     
-        System.out.println("(-----------------)");
+        System.out.println("(------------------)");
         System.out.println("( Simulation start )");
-        System.out.println("(-----------------)");
+        System.out.println("(------------------)");
     }
     
     /**
-     * Sorts and prints all ElectricBikes.
+     * Sorts and prints all ElectricBikes on the initial info.
      */
-    private void printBikes() {
+    private void printBikesInitial() {
         Collections.sort(bikes, new ComparatorEBIdBike());
         for(ElectricBike eb : bikes){
             System.out.println("(" + eb + ")");
@@ -199,16 +199,12 @@ public class EBikeDemo
     }
     
     /**
-     * Sorts and prints all BikeStations along with their docks.
+     * Sorts and prints all BikeStations along with their docks on the initial info.
      */
-    private void printStations() {
+    private void printStationsInitial() {
         Collections.sort(stations, new ComparatorBikeStationId());
         for (BikeStation station : stations){
             System.out.println(station);
-            //Los docks de cada estacion se muestran en el orden almacenado
-            for (Dock dock : station.getDocksList()) {
-                System.out.println(dock);
-            }
         }
     }
      
@@ -228,18 +224,24 @@ public class EBikeDemo
         System.out.println("( Electric Bikes )");
         System.out.println("(-------------------)");
         
-        Collections.sort(bikes, new ComparatorEBArrivingStep());
-        for (ElectricBike bike : bikes){
-            System.out.println("(" + bike.toString() + ")");
-            for(Dock dock : bike.getDocks()){
-                System.out.println("(Dock: " + dock.getIdDock() + ")");
-            }
-        }
+        printBikesFinal();
         
         System.out.println("(-------------------)");
         System.out.println("( Bike Stations )");
         System.out.println("(-------------------)");
         
+        printStationsFinal();
+    
+    }
+    
+    private void printBikesFinal() {
+        Collections.sort(bikes, new ComparatorEBArrivingStep());
+        for (ElectricBike bike : bikes){
+            System.out.println("(" + bike.toStringFinal() + ")");
+        }    
+    }
+    
+    private void printStationsFinal() {
         Collections.sort(stations, new ComparatorBikeStationRecharges());
         for (BikeStation station : stations) {
             System.out.println(station.toString());
@@ -249,11 +251,8 @@ public class EBikeDemo
                     System.out.println("(" + bike.toString() + ")");
             }
             }
-        }
-    
+        }    
     }
-    
-    
     
     /**
      * The main entry point for running the EBikeDemo simulation.
