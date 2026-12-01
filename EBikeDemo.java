@@ -105,19 +105,33 @@ public class EBikeDemo
      * starting and target {@link Location}s, and adds them to the company.
      * The bikes list is sorted by plate using {@link ComparatorEBPlate}.
      */
-    private void createElectricBikes() {
-        Location [] locations = {new Location(10,13), new Location(8,4), new Location(8,4), new Location(15,10), 
-                                new Location(1,1), new Location(2,2), new Location(11,13), new Location(14,16)};
-        Location [] targetLocations = {new Location(1,1), new Location(19,19), new Location(12,17), new Location(4,4), 
-                                        new Location(1,10), new Location(5,5), new Location(8,7), new Location(19,19)};
-                                        
-        //createLocations(locations,targetLocations);
-        for (int i=0;i < DEMO.getNumBikesToCreate();i++){
-            ElectricBike eb = new ElectricBike(company, locations[i],targetLocations[i],("EBCC"+i),(i+1)*15);
-            bikes.add(eb);//add the bike to the list
-            company.addElectricBike(eb);//add the bike to the company
+      private void createElectricBikes() {
+        Location[] locations = null;
+        Location[] targetLocations = null;
+    
+        try {
+            locations = new Location[]{
+                new Location(10, 13), new Location(8, 4), new Location(8, 4), new Location(15, 10),
+                new Location(1, 1), new Location(2, 2), new Location(11, 13), new Location(14, 16)
+            };
+            targetLocations = new Location[]{
+                new Location(1, 1), new Location(19, 19), new Location(12, 17), new Location(4, 4),
+                new Location(1, 10), new Location(5, 5), new Location(8, 7), new Location(19, 19)
+            };
+        } catch (IllegalArgumentException e) {
+            System.err.println("Coordenadas inválidas al crear una o más Location: " + e.getMessage());
+            return; // Detiene el método 
         }
-        Collections.sort(bikes, new ComparatorEBIdBike());//order bikes by plate
+        try {
+        for (int i = 0; i < DEMO.getNumBikesToCreate(); i++) {
+            ElectricBike eb = new ElectricBike(company, locations[i], targetLocations[i], ("EBCC" + i), (i + 1) * 15);
+            bikes.add(eb);
+            company.addElectricBike(eb);
+        }
+        Collections.sort(bikes, new ComparatorEBIdBike());
+        }catch (NullPointerException e) {
+           System.err.println("Error al crear EBike: " + e.getMessage()); 
+        }
     }
     
 
@@ -126,14 +140,23 @@ public class EBikeDemo
      * The stations list is sorted by ID using {@link ComparatorBikeStationId}.
      */
     private void createStations() {  
-        Location [] locations = {new Location(10,5), new Location(10,11), new Location(14,16), new Location(8,4)};
-                                
+    Location [] locations = null;
+    try{
+        locations = new Location [] {new Location(10,5), new Location(10,11), new Location(14,16), new Location(8,4)};
+    }   catch (IllegalArgumentException e) {
+        System.err.println("Coordenadas inválidas al crear una o más Location: " + e.getMessage());
+        return; // Detiene el método 
+    }
+    try {
         for (int i=0;i<DEMO.getNumStationsToCreate();i++){
             BikeStation estacion = new BikeStation("CC0" + i,locations[i]);
             company.addBikeStation(estacion);
             stations.add(estacion);
         }
-        
+    } catch (NullPointerException e) {
+        System.err.println("Location o ID invalidos al crear bikestations: " + e.getMessage());
+            return; // Detiene el método 
+    }
         Collections.sort(stations, new ComparatorBikeStationId());
     }
 

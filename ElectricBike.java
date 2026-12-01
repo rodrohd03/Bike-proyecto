@@ -61,29 +61,22 @@ public class ElectricBike
     public boolean equals(Object obj){
     
     if(this == obj) {
-    
-    return true; //Ambos referencian al mismo objeto
-    
+        return true; //Ambos referencian al mismo objeto
     }
     if(!(obj instanceof ElectricBike)) {
-    
-    return false; //Tienen diferentes tipos
-    
+        return false; //Tienen diferentes tipos
     }
     ElectricBike other = (ElectricBike) obj;
-    
     return other.getIdBike().equals(getIdBike()) && other.getBatteryCapacity()==getBatteryCapacity(); 
     //Revisa las variables críticas de diferenciación, el ID y su BatteryCapacity
     }
-    
     @Override
     public int hashCode(){
-    int result = 7;
-    result = 3 * result + getIdBike().hashCode();
-    result = getBatteryCapacity() * result + 5;
-    return result;
+        int result = 7;
+        result = 3 * result + getIdBike().hashCode();
+        result = getBatteryCapacity() * result + 5;
+        return result;
     }
-    
     /**
      * @return The id of the electric bike.
      */
@@ -91,7 +84,6 @@ public class ElectricBike
     {
         return idBike;    
     }
-    
     /**
      * @return If the bike is available to move.
      */
@@ -99,7 +91,6 @@ public class ElectricBike
     {
         return canMove;    
     }
-    
     /**
      * @return If the bike has arrived to its target location.
      */
@@ -309,7 +300,9 @@ public class ElectricBike
             if (location.equals(aux.getLocation())){
                 found = true;   
                 dockR = aux.getFreeDock();
-                dockR.recharge(this);
+                if(aux != null ){
+                    dockR.recharge(this);
+                }
             }
         }
         //Variables necesarias para mostrar el mensaje del paso

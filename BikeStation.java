@@ -35,6 +35,9 @@ public class BikeStation
      */
     public BikeStation(String id, Location location)
     {
+        if (id == null | location == null){
+            throw new NullPointerException ("Id o location no pueden ser null ");
+        }
         this.idStation = id;
         this.location = location;
         this.docks = new ArrayList<>();
