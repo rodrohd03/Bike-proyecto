@@ -181,10 +181,17 @@ public class BikeStation
     public String toString()
     {
        String cad ="(BikeStation: " + idStation + ", " + getTotalRecharges() + ", " + location + ")";
-        for (Dock dock : getDocksList()) {
+        for (Dock dock : docks) {
                 cad = cad+ "\n" + dock;
         }
         return cad;
     }
     
+    public String toStringFinal() {
+        String cad ="(BikeStation: " + idStation + ", " + getTotalRecharges() + ", " + location + ")";
+        for (Dock dock : docks) {
+                cad = cad + "\n" + dock.toStringFinal();
+        }
+        return cad;
+    }
 }

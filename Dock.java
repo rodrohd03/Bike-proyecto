@@ -203,5 +203,17 @@ public class Dock
         String formattedId = idDock.replace(" ","_");//Para que coincida con los resultados del anexo
         return "(Dock: " + formattedId + ", " + chargingSpeed + "wh, " + chargingFee + 
         "€, " + bikesRecharged.size() + ", " + amountCollected + "€" + ")";
+    }
+    
+    public String toStringFinal()
+    {
+        String cad;
+        String formattedId = idDock.replace(" ","_");//Para que coincida con los resultados del anexo
+        cad = "(Dock: " + formattedId + ", " + chargingSpeed + "wh, " + chargingFee + 
+        "€, " + bikesRecharged.size() + ", " + amountCollected + "€" + ")";
+        for (ElectricBike bike : bikesRecharged) {
+                cad = cad + "\n" + "(" + bike + ")";
+            }
+        return cad;
     } 
 }

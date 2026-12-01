@@ -260,20 +260,14 @@ public class EBikeDemo
     private void printBikesFinal() {
         Collections.sort(bikes, new ComparatorEBArrivingStep());
         for (ElectricBike bike : bikes){
-            System.out.println("(" + bike.toStringFinal() + ")");
+            System.out.println(bike.toStringFinal());
         }    
     }
     
     private void printStationsFinal() {
         Collections.sort(stations, new ComparatorBikeStationRecharges());
         for (BikeStation station : stations) {
-            System.out.println(station.toString());
-            for (Dock dock : station.getDocksList()) {
-                System.out.println(dock.toString());
-                for (ElectricBike bike : dock.getBikesRecharged()) {
-                    System.out.println("(" + bike.toString() + ")");
-            }
-            }
+            System.out.println(station.toStringFinal());
         }    
     }
     

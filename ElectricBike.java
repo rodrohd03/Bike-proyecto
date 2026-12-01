@@ -389,12 +389,12 @@ public class ElectricBike
     public String toStringFinal(){
         String cad;
         if(rechargingLocation == null){
-        cad = "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
-        idleCount + ", " + location + ", " + targetLocation;    
+        cad = "(" + "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
+        idleCount + ", " + location + ", " + targetLocation + ")";    
         }
         else{
-        cad = "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
-        idleCount + ", " + location + ", " +rechargingLocation + ", " + targetLocation;
+        cad = "(" + "ElectricBike: " + idBike + ", " + batteryCapacity + "wh, " + batteryLevel + "wh, " + chargesCount + ", " + chargestCost + "€, " + 
+        idleCount + ", " + location + ", " +rechargingLocation + ", " + targetLocation + "(";
         }
         
         for(Dock dock : docks){
