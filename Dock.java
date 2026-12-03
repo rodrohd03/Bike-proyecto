@@ -7,7 +7,7 @@ import java.util.List;
  * @author DP classes 
  * @version 2026.10.13
  */
-public class Dock
+public abstract class Dock
 {
     private String idDock;
     private int chargingSpeed;
@@ -15,6 +15,7 @@ public class Dock
     private List<ElectricBike> bikesRecharged;
     private float amountCollected;
     private boolean free;
+    private DockType type;
 
     /**
      * Constructor for objects of class Dock.
@@ -22,7 +23,7 @@ public class Dock
      * @param speed The charging speed in wh.
      * @param fee The charging fee in €/wh.   
     */
-    public Dock(String id, int speed, float fee)
+    public Dock(String id, int speed, float fee, DockType type)
     {
         idDock = id;
         chargingSpeed = speed;
@@ -30,6 +31,7 @@ public class Dock
         bikesRecharged = new ArrayList<>();
         amountCollected = 0.0f;
         free = true;
+        this.type = type;
     }
     
     @Override
@@ -187,10 +189,12 @@ public class Dock
      * Increases the amount collected and registers the bike as recharged.
      * @param bike The electric bike to be recharged
      */
-    public void recharge(ElectricBike bike){
-        addBike(bike);
-        collectPayment(bike);
-        free = false;
+    public final void recharge(ElectricBike bike){ // final es para asegurarse de que ninguna clase hija cambia el metodo (override)
+        if(isCompatible(bike)){
+            addBike(bike);
+            collectPayment(bike);
+            free = false;
+        }
     }
     
     
@@ -216,4 +220,26 @@ public class Dock
             }
         return cad;
     } 
+    
+    
+    public DockType getType() {
+        return type;
+    }
+    
+    
+    public Dock changeType(DockType newType) {
+        if (newType == null || newType == this.type) {
+            return this;
+        }
+        return this; // provisional para que compile
+        //return newType.createDock(this.idDock, this.chargingSpeed, this.chargingFee); // hay que añadir ese metodo en enum
+    }
+    
+    public abstract boolean isCompatible(ElectricBike bike);// cada clase tiene el suyo
+    
+    
+    protected float calculateChargingCost(ElectricBike bike) {
+        int whNeeded = bike.getBatteryCapacity() - bike.getBatteryLevel();
+        return (chargingFee * whNeeded) * type.getPriceMultiplier(); //utiliza el multiplicador de cada clase para calcular el precio
+    }
 }
