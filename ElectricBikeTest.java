@@ -40,7 +40,7 @@ public class ElectricBikeTest
         estacion = new Location(2, 2);
         inaccesible = new Location(5, 5);
         eBCompan1 = new EBCompany("asf");
-        dock1 = new Dock("002", 5, 5);
+        //dock1 = new Dock("002", 5, 5);
         bikeStat1 = new BikeStation("003", estacion);
         eBCompan1.addBikeStation(bikeStat1);
         bikeStat1.addDock(dock1);

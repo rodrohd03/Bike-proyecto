@@ -36,7 +36,7 @@ public class DockTest
         eBCompan1 = new EBCompany("Test1");
         start = new Location(2, 1);
         target = new Location(412, 32);
-        dock1 = new Dock("001", 5, 5);
+        //dock1 = new Dock("001", 5, 5);
         electric1 = new ElectricBike(eBCompan1, start, target, "01", 35);
     
     }

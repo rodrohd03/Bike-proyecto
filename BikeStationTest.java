@@ -32,7 +32,7 @@ public class BikeStationTest
     public void setUp(){
         location1 = new Location(1, 2);
         bikeStat1 = new BikeStation("003", location1);
-        dock1 = new Dock("003", 5, 2);
+        //dock1 = new Dock("003", 5, 2);
         bikeStat1.addDock(dock1);
     }
 

@@ -1,8 +1,4 @@
-import java.util.List;
-import java.util.Collections;
-import java.util.ArrayList;
-import java.util.stream.Collectors;
-import java.util.Iterator;
+import java.util.*;
 
 /**
  * Models an Electric Vehicle Charging Station.
@@ -14,7 +10,7 @@ public class BikeStation
 {
     private String idStation;
     private Location location;
-    private List<Dock> docks;
+    private Set<Dock> docks;
     
     /**
      * Constructor for objects of class BikeStation.
@@ -24,7 +20,7 @@ public class BikeStation
     {
         idStation = "";
         location = null;
-        docks = new ArrayList<>();
+        docks = new TreeSet<>(new ComparatorDocksChargeSpeed());
     }
 
     
@@ -35,12 +31,12 @@ public class BikeStation
      */
     public BikeStation(String id, Location location)
     {
-        if (id == null | location == null){
+        if (id == null || location == null){
             throw new NullPointerException ("Id o location no pueden ser null ");
         }
         this.idStation = id;
         this.location = location;
-        this.docks = new ArrayList<>();
+        this.docks = new TreeSet<>(new ComparatorDocksChargeSpeed());
     }
     
     @Override
@@ -84,7 +80,7 @@ public class BikeStation
      */
     public void setIdStation(String idStation)
     {
-        if (idStation != null) {
+        if (idStation != null && !idStation.isEmpty()) {
             this.idStation = idStation;
         }   
     }
@@ -100,20 +96,11 @@ public class BikeStation
     
     
     /**
-     * @return The collection of Docks as an ArrayList with a copy
+     * @return The collection of Docks as a TreeSet with a copy
      */
-    public List<Dock> getDocksList()
-    {
-       return new ArrayList<> (docks);
-    }
-    
-    /**
-     * Sorts the Docks list by ChargeSpeed, if not by charging fee, and if
-     * not by ID
-     */
-    public void sortDocks() 
-    {
-        Collections.sort(this.docks, new ComparatorDocksChargeSpeed());
+    public Set<Dock> getDocksSet()
+    {   
+       return new TreeSet<>(docks);
     }
     
     /**
@@ -127,7 +114,6 @@ public class BikeStation
     {
        if(dock != null){
        docks.add(dock);
-       Collections.sort(docks, new ComparatorDocksChargeSpeed());
     }
     }
     
