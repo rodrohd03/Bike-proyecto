@@ -9,23 +9,24 @@ import java.util.Iterator;
  * @author DP classes 
  * @version 2026.10.13
  */
-public class ElectricBike 
+public abstract class ElectricBike 
 {
-    private String idBike;
-    private EBCompany company;
-    private Location location;
-    private Location rechargingLocation; // Localizacion en la que se recarga la bici
-    private Location targetLocation;
-    private int idleCount;
-    private int batteryCapacity;
-    private int batteryLevel;
-    private int wsCharged;
-    private int chargesCount;
-    private float chargestCost;
-    boolean arrived;// Si ha llegado a su localizacion destino
-    boolean canMove;// Si se puede mover
-    private List<Dock> docks;
-    int arrivingStep; // Cuando llega la bici a su destino
+    protected String idBike;
+    protected EBCompany company;
+    protected Location location;
+    protected Location rechargingLocation; // Localizacion en la que se recarga la bici
+    protected Location targetLocation;
+    protected int idleCount;
+    protected int batteryCapacity;
+    protected int batteryLevel;
+    protected int wsCharged;
+    protected int chargesCount;
+    protected float chargestCost;
+    protected boolean arrived;// Si ha llegado a su localizacion destino
+    protected boolean canMove;// Si se puede mover
+    protected List<Dock> docks;
+    protected int arrivingStep; // Cuando llega la bici a su destino
+    protected Dock targetDock; // Cada bici recarga en un tipo de dock diferente
     /**
      * Constructor of class ElectricBike.
      * @param company The EB's operating company. Must not be null.
@@ -211,6 +212,7 @@ public class ElectricBike
         List<BikeStation> stations = company.getStations();
         int minD = 999;//tamaño que nunca se accederá
         canMove=true;
+        targetDock = selectBestDock();
         //No permite ir a un station sin docks libres
         for(int i = 0; i<stations.size();i++){ 
           if(enoughBattery(stations.get(i).getLocation())){
@@ -368,8 +370,7 @@ public class ElectricBike
             idleCount++; 
         }
     }
-
-
+    protected abstract Dock selectBestDock();
     /**
      * Returns a detailed string representation of the electric bike.
      * @return A string containing the bike's name, plate, battery info, charge counts, costs, idle count, and route.
