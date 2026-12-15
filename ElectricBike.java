@@ -202,6 +202,34 @@ public abstract class ElectricBike
        return "Localizacion actual: " + location + " Localizacion de recarga: " +rechargingLocation + " Localizacion destino: " + targetLocation;
     }
 
+    protected abstract Dock selectBestDock();
+    /**
+     * **Antiguo Texto de CalculateRechargingPosition()
+     * 
+     *List<BikeStation> stations = company.getStations();
+     *int minD = 999;//tamaño que nunca se accederá
+     *canMove=true;
+     *
+     *  **No permite ir a un station sin docks libres**
+     *for(int i = 0; i<stations.size();i++){ 
+     *if(enoughBattery(stations.get(i).getLocation())){
+     *  if(!location.equals(stations.get(i).getLocation())){  
+     *      if(minD > location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation())){
+     *         if (stations.get(i).getFreeDock() != null){//esta funcion checkea que tenga docks libres
+     *           minD = location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation());
+     *           rechargingLocation = stations.get(i).getLocation();
+     *          }
+     *      }
+     *  }
+     * }
+     *}
+     *if (minD == 999){
+     *  //System.out.println ("No hay estaciones con docks libres");
+     *  rechargingLocation = null;
+     *  canMove = false;
+     *}
+    **/
+    
     /**
      * Determines the optimal intermediate {@link BikeStation} to visit for recharging
      * if the bike cannot reach the final target directly.
@@ -209,29 +237,22 @@ public abstract class ElectricBike
      */
     public void calculateRechargingPosition()
     {
-        List<BikeStation> stations = company.getStations();
-        int minD = 999;//tamaño que nunca se accederá
-        canMove=true;
         targetDock = selectBestDock();
-        //No permite ir a un station sin docks libres
-        for(int i = 0; i<stations.size();i++){ 
-          if(enoughBattery(stations.get(i).getLocation())){
-            if(!location.equals(stations.get(i).getLocation())){  
-                if(minD > location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation())){
-                    if (stations.get(i).getFreeDock() != null){//esta funcion checkea que tenga docks libres
-                     minD = location.distance(stations.get(i).getLocation()) + targetLocation.distance(stations.get(i).getLocation());
-                     rechargingLocation = stations.get(i).getLocation();
-                    }
-                }
+        if (targetDock != null) {
+        // Buscamos la estacion a la que pertenece ese dock para fijar rechargingLocation
+        for (BikeStation station : company.getStations()) {
+            if (station.getDocksSet().contains(targetDock)) { 
+                rechargingLocation = station.getLocation();
+                break;
             }
-          }
         }
-        if (minD == 999){
-            //System.out.println ("No hay estaciones con docks libres");
-            rechargingLocation = null;
-            canMove = false;
-        }
+        canMove = true;
+    } else {
+        rechargingLocation = null;
+        canMove = false;
     }
+    }
+
 
      /**
      * Calculates the optimal route for the bike. 
@@ -370,7 +391,7 @@ public abstract class ElectricBike
             idleCount++; 
         }
     }
-    protected abstract Dock selectBestDock();
+   
     /**
      * Returns a detailed string representation of the electric bike.
      * @return A string containing the bike's name, plate, battery info, charge counts, costs, idle count, and route.

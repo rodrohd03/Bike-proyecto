@@ -14,15 +14,15 @@ public class PriorityEB extends ElectricBike
     @Override
     protected Dock selectBestDock() {
         Dock bestDock = null;
-        int minDistToTarget = Integer.MAX_VALUE;
+        int Dmin= 99999;
 
         for (BikeStation station : company.getStations()) {
             if (enoughBattery(station.getLocation()) && !location.equals(station.getLocation())) {
                 int distToTarget = station.getLocation().distance(targetLocation);
                 for (Dock dock : station.getDocksSet()) {
                     if (dock instanceof PriorityDock && !dock.isFree()) {
-                        if (bestDock == null || distToTarget < minDistToTarget) {
-                            minDistToTarget = distToTarget;
+                        if (bestDock == null || distToTarget < Dmin) {
+                            Dmin = distToTarget;
                             bestDock = dock;
                         }
                     }
@@ -35,5 +35,5 @@ public class PriorityEB extends ElectricBike
     @Override
     public void act(int step) {
     //Terminar
-}
+    }
 }
