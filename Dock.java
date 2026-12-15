@@ -62,6 +62,39 @@ public abstract class Dock
     }
     
     /**
+     * Funcion abstracta. Determina si el Dock admite el tipo de EB concreto
+     */
+    public abstract boolean isCompatible(ElectricBike bike);
+    
+    /**
+     * calcula el precio de la recarga. permite ser modificado por las subclases para añadir
+     * modificadores como descuentos o aumentos.
+     * @return el coste de la cantidad a recargar.
+     */
+    protected float calculateChargingCost(ElectricBike bike) {
+        int whFaltan = bike.getBatteryCapacity() - bike.getBatteryLevel();
+        return chargingFee * whFaltan;
+    }
+    
+    /**
+     * @return el tipo de dock
+     */
+    public DockType getType() {
+        return type;
+    }
+    
+    /**
+     * Funcion que cambia el tipo de dock
+     */
+    public Dock changeType(DockType newType) {
+        if (newType == null || newType == this.type) {
+            return this;
+        }
+        return this; // provisional para que compile
+        //return newType.createDock(this.idDock, this.chargingSpeed, this.chargingFee); // hay que añadir ese metodo en enum
+    }   
+    
+    /**
      * @return The unique identifier of the dock.
      */
     public String getIdDock()
@@ -180,7 +213,7 @@ public abstract class Dock
     public void collectPayment(ElectricBike bike){
         int kwh= 0;
         kwh = bike.getBatteryCapacity() - bike.getBatteryLevel();
-        amountCollected += chargingFee * kwh ;
+        amountCollected += calculateChargingCost(bike);
     }
     
     
@@ -191,8 +224,8 @@ public abstract class Dock
      */
     public final void recharge(ElectricBike bike){ // final es para asegurarse de que ninguna clase hija cambia el metodo (override)
         if(isCompatible(bike)){
-            addBike(bike);
             collectPayment(bike);
+            addBike(bike);
             free = false;
         }
     }
@@ -220,26 +253,4 @@ public abstract class Dock
             }
         return cad;
     } 
-    
-    
-    public DockType getType() {
-        return type;
-    }
-    
-    
-    public Dock changeType(DockType newType) {
-        if (newType == null || newType == this.type) {
-            return this;
-        }
-        return this; // provisional para que compile
-        //return newType.createDock(this.idDock, this.chargingSpeed, this.chargingFee); // hay que añadir ese metodo en enum
-    }
-    
-    public abstract boolean isCompatible(ElectricBike bike);// cada clase tiene el suyo
-    
-    
-    protected float calculateChargingCost(ElectricBike bike) {
-        int whNeeded = bike.getBatteryCapacity() - bike.getBatteryLevel();
-        return (chargingFee * whNeeded) * type.getPriceMultiplier(); //utiliza el multiplicador de cada clase para calcular el precio
-    }
 }
