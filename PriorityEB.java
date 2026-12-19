@@ -34,6 +34,45 @@ public class PriorityEB extends ElectricBike
 
     @Override
     public void act(int step) {
-    //Terminar
+        if(arrived || !canMove){ // si ya esta en el destino o no se puede mover para
+            idleCount++;
+            return;
+        }
+        int pasosDados = 0; //para saber los que lleva
+        
+        while(pasosDados<2 && !arrived && canMove){
+            if(rechargingLocation == null){
+                location = location.nextLocation(targetLocation);
+                reduceBatteryLevel();
+                pasosDados++;
+                if(location.equals(targetLocation)){
+                    arrived = true;
+                    arrivingStep= step;
+                    //Mensaje de llegada del paso
+                    System.out.println("(step: " + step + " - ElectricBike: " 
+                    + idBike + " at target destination ********)");
+                    break; //no intenta dar el 2 paso 
+                }
+            }
+            else{
+                if(!location.equals(rechargingLocation)){
+                    location = location.nextLocation(rechargingLocation);
+                    reduceBatteryLevel();
+                    pasosDados++;
+                }
+               if (location.equals(rechargingLocation)) {
+                int cargasAntes = chargesCount;
+                recharge(step);
+                    if (chargesCount > cargasAntes || !canMove) {
+                        break; // corta si recargó o si no había dock y quedó parada
+                    }
+                }
+            }
+        }
+    }
+    
+    @Override
+    protected void notifyRecharge(Dock dock){ 
+        // PriorityEB no notifica a la empresa tras recargar
     }
 }

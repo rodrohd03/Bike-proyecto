@@ -73,26 +73,17 @@ public abstract class Dock
      */
     protected float calculateChargingCost(ElectricBike bike) {
         int whFaltan = bike.getBatteryCapacity() - bike.getBatteryLevel();
-        return chargingFee * whFaltan;
+        return chargingFee * whFaltan * type.getPriceMultiplier();
     }
     
+   
     /**
      * @return el tipo de dock
      */
     public DockType getType() {
         return type;
     }
-    
-    /**
-     * Funcion que cambia el tipo de dock
-     */
-    public Dock changeType(DockType newType) {
-        if (newType == null || newType == this.type) {
-            return this;
-        }
-        return this; // provisional para que compile
-        //return newType.createDock(this.idDock, this.chargingSpeed, this.chargingFee); // hay que añadir ese metodo en enum
-    }   
+     
     
     /**
      * @return The unique identifier of the dock.
@@ -101,6 +92,7 @@ public abstract class Dock
     {
         return idDock;
     }
+    
     
     /**
      * Sets the identifier of the dock, if idDock is not null or empty
@@ -163,7 +155,6 @@ public abstract class Dock
     
     /**
      * Sets the free status of the dock.
-     * @param free The new free status.
      */
     public void setFree()
     {
@@ -211,8 +202,6 @@ public abstract class Dock
      * @param bike The bike which we collect the chargingFee
      */
     public void collectPayment(ElectricBike bike){
-        int kwh= 0;
-        kwh = bike.getBatteryCapacity() - bike.getBatteryLevel();
         amountCollected += calculateChargingCost(bike);
     }
     

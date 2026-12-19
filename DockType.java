@@ -22,6 +22,4 @@ public enum DockType
     public float getPriceMultiplier() {
         return priceMultiplier;
     }
-    
-    //hay que añadir por lo menos el metodo createDock
 }

@@ -125,5 +125,11 @@ public class EBCompany
     public List<BikeStation> getStations (){
         return new ArrayList<> (stations);
     }
+    
+    
+    public void notificationRecharge(ElectricBike bike, Dock dock){
+        // se necesita registrar la notificacion xq lo pone en el anexo, pero ns como(por eso esta en blanco)
+        
+    }
 }
     

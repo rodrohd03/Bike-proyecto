@@ -295,7 +295,9 @@ public abstract class ElectricBike
      */
     public void incrementChargesCost(Dock dock)
     {
-        chargestCost += dock.getChargingFee()*(batteryCapacity - batteryLevel);
+        if(dock != null){
+            chargestCost += dock.calculateChargingCost(this); // con llamar al metodo de dock lo hace el
+        }
     }
     
     /**
@@ -323,14 +325,22 @@ public abstract class ElectricBike
             if (location.equals(aux.getLocation())){
                 found = true;   
                 dockR = aux.getFreeDock();
-                if(aux != null ){
+                if(dockR != null && dockR.isCompatible(this) ){ //hay q comprobar q es compatible, sino no se puede
                     dockR.recharge(this);
+                }
+                else{
+                    dockR = null;
                 }
             }
         }
+        
+        if(dockR == null){ //si no encuentra ninguno en lo siguiente trabaja con null y daria fallos
+            canMove = false;
+            return;
+        }
         //Variables necesarias para mostrar el mensaje del paso
         int charged= batteryCapacity-batteryLevel;
-        float cost= dockR.getChargingFee()*charged;
+        float cost= dockR.calculateChargingCost(this);
         
         incrementWsCharged();
         docks.add(dockR);
@@ -342,6 +352,7 @@ public abstract class ElectricBike
         " recharges: " + charged + "wh at dock: " + 
         dockR.getIdDock() + " with cost: " + cost + "€ ********)");
         
+        notifyRecharge(dockR); //hay que notificar la recarga
         calculateRoute();
         dockR.setFree();
     }   
@@ -382,8 +393,8 @@ public abstract class ElectricBike
                     reduceBatteryLevel();
                 }
                 if(location.equals(rechargingLocation)){
-                    rechargingLocation = null;
                     recharge(step);
+                    rechargingLocation = null;
                 }
             }
         }
@@ -425,4 +436,8 @@ public abstract class ElectricBike
         return cad;
     }
 
+    
+    protected void notifyRecharge(Dock dock){ //en priority no se necesita
+        company.notificationRecharge(this,dock);
+    }
 }
