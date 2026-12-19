@@ -5,29 +5,36 @@
  * @author (your name) 
  * @version (a version number or a date)
  */
-public class UrbanEB 
+public class UrbanEB extends ElectricBike
 {
-    // instance variables - replace the example below with your own
-    private int x;
+    
 
     /**
      * Constructor for objects of class UrbanEB
      */
-    public UrbanEB()
+    public UrbanEB(EBCompany company, Location location, Location targetLocation, String id, int batteryCapacity)
     {
-        // initialise instance variables
-        x = 0;
+        super(company, location, targetLocation, id, batteryCapacity);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     * 
-     * @param  y   a sample parameter for a method
-     * @return     the sum of x and y 
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    @Override
+    protected Dock selectBestDock() {
+        Dock bestDock = null;
+        float Dmin= Float.MAX_VALUE;
+
+        for (BikeStation station : company.getStations()) {
+            if (enoughBattery(station.getLocation()) && !location.equals(station.getLocation())) {
+                for (Dock dock : station.getDocksSet()) {
+                    if ((dock instanceof StandardDock || dock instanceof SolarDock) && dock.isFree()) {
+                        float dockCost = dock.calculateChargingCost(this);//para quedarnos con el de menor coste
+                        if (bestDock == null || dockCost < Dmin) {
+                            Dmin = dockCost;
+                            bestDock = dock;
+                        }
+                    }
+                }
+            }
+        }
+        return bestDock;
     }
 }

@@ -10,22 +10,33 @@ import java.util.*;
 public class EBCompany  
 {
     public static final int movingCost = 5;
+    private static EBCompany instance = null; // ya que en singleton solo se puede crear una
+    
     private String name;
     private List<ElectricBike> subscribedBikes;
     private List<BikeStation> stations;
+    private Map<String, Set<ElectricBike>> rechargeNotifications;
 
     /**
-     * Constructor for objects of class EVCompany.
+     * Constructor for objects of class EBCompany.
      * @param name The name of the company.
      */
-    public EBCompany(String name)
+    private EBCompany(String name) // es privado para que no se puedan crear mas
     {
         this.name = name;
         this.subscribedBikes = new ArrayList<>();
         this.stations = new ArrayList<>();
-
+        this.rechargeNotifications = new TreeMap<>();
     }
 
+    
+    public static EBCompany getInstance(String name){ //para devolver la instancia si se necesita en otro sitio(se crea con esto no con new)
+        if(instance == null){
+            instance = new EBCompany(name);
+        }
+        return instance;
+    }
+    
     
     /**
      * Adds an {@link ElectricBike} to the company's fleet.
@@ -116,6 +127,7 @@ public class EBCompany
     public void reset(){
         subscribedBikes.clear();
         stations.clear();
+        rechargeNotifications.clear();
     }
     
     
@@ -128,8 +140,15 @@ public class EBCompany
     
     
     public void notificationRecharge(ElectricBike bike, Dock dock){
-        // se necesita registrar la notificacion xq lo pone en el anexo, pero ns como(por eso esta en blanco)
-        
+        if(bike != null && dock != null){
+            String idDock = dock.getIdDock();
+            Set<ElectricBike> bikes = rechargeNotifications.get(idDock); //busca ese id, sino esta devuelve null y se puede insertar
+            if(bikes == null){
+                bikes = new LinkedHashSet<>();
+                rechargeNotifications.put(idDock, bikes);
+            }
+            bikes.add(bike); //se añade la bike en el iddock correspondiente, se ordena solo xq es un LinkedHashSet
+        }
     }
 }
     

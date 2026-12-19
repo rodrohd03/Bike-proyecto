@@ -20,7 +20,7 @@ public class PriorityEB extends ElectricBike
             if (enoughBattery(station.getLocation()) && !location.equals(station.getLocation())) {
                 int distToTarget = station.getLocation().distance(targetLocation);
                 for (Dock dock : station.getDocksSet()) {
-                    if (dock instanceof PriorityDock && !dock.isFree()) {
+                    if (dock instanceof PriorityDock && dock.isFree()) {
                         if (bestDock == null || distToTarget < Dmin) {
                             Dmin = distToTarget;
                             bestDock = dock;
@@ -34,7 +34,7 @@ public class PriorityEB extends ElectricBike
 
     @Override
     public void act(int step) {
-        if(arrived || !canMove){ // si ya esta en el destino o no se puede mover para
+        if(arrived || !canMove){ // si ya esta en el destino o no se puede mover 
             idleCount++;
             return;
         }
